@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<!-- saved from url=(1569)https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/880d728fa4b7992d84e0947bcc74052a/75e524da-8c6e-456b-9e5f-e8804abaeeda/canvas-app/index.html?AWSAccessKeyId=ASIA2F3EMEYEVVMQHKID&Signature=kRSPeJF0ovoVIMiEYwJLSvMM%2FwY%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEKT%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJIMEYCIQC2zHI8LmXufnkIomBoyKxF%2F2NLWqq56CYCbmj5ZRn1BwIhALAlAI9x9KBX6dU6EkErLexJFMEC3CZlE9KV4uaPoLE1KvMECG0QARoMNjk5NzUzMzA5NzA1Igx0lpdC%2FGahOQMpn%2Bwq0ARngvyQGgWmRvlAnxeYuxLP6qwqflLEc%2F2YkKLUsUx5wQshOij9FBRw6IfU%2BzAlpMbdSpr6VJA3OSF5PwSGlX45ZOR8jI%2FAeRmRTfiejiIVdLJLdiBnGs3eOhBEfPAhlbtWfm4g%2FPhN8pOxkC7aW3yKwOBcb4lUkid3NcOXvH92jHAZoQzWwRnv8ViX7tN9ndLTXz3GtElZMEqeztwL1%2F4slV4eWwIFYgRxEip8D0J2DnkYYWMCpOf52yuuFn1R750txY1NDTRrI1kVdoGC7Ft8Obj2Y9%2F3tQeOQGGgd8%2Ff7IkidCm7lVJmXVPCnT%2BwQL28mYqLp5cy500GkLJjGK0rg2hB4pzl0%2FZ3shyGnYfd21wS0umTBAnbAKHQp3VZwQT1igp8XXdVGZCoMJJFW4K%2BUIp2EsHENV0Rpqb4oLq0fgUVvuXHzzoBVdbCnWgrSLTAq8n35IANOvuwNDmEPrnC2ImFZZHQSgJGyj1DGp9kRzGqTUiP%2FXc5MgoXxsJnBTm53beGf7FJNfpBG92%2Byd0pZF%2F%2F6Ar89IWDNKDbOmjoXWKS0NVC3sp1KHDWvgdyHjAlzoEK36E03OVXyq4Ee4zoVVRB3TuQaishYySQ2f9Pm3wRGgSpaLdE0hPd9PC6LK68KrkCpWM9oR27lq6S96pnjqlsZM35tuKVrLRjmeanozZK3LAvLClY1i2kegDyNpKtcNyfw551k03LVFuVDLOBGN7GXMqoSWCAF6uVNCuZxPnEvg6IokoJiLGoVLj5iNJdczbXbXf2yCL3NcfmaT8UMKLQr8sGOpcB0Qz9nYgtwa%2B7X2LO%2Fm12eYCZRPlv6xM009RPNvx7uDTStZErmRoldsmu1YfnrCWJkjHFf5vAfZV7C3QDKFhPyfDPK58ofobEjN0cWMK74xPUdEl9FaU7guXtOTIEdLEeHACwdVM%2BdoFqaSrpI4SAjupd902U9zsE4GBuqhbRAZkchEVDSF568TNHACtuqxAfhjVLvuXhtg%3D%3D&Expires=1768685481&utm_source=perplexity -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="true">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ADHD Scheduler">
+    <meta name="theme-color" content="#208c8d">
+    <title>ADHD Task Scheduler</title>
+    <style>
+        :root {
+            --primary: #208c8d;
+            --primary-hover: #1a6f70;
+            --danger: #d41c4d;
+            --bg-primary: #fafbf8;
+            --bg-secondary: #ffffff;
+            --text-primary: #134252;
+            --text-secondary: #626c7c;
+            --border: rgba(94, 82, 64, 0.2);
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --safe-top: max(12px, env(safe-area-inset-top));
+            --safe-bottom: max(12px, env(safe-area-inset-bottom));
+            --safe-left: max(12px, env(safe-area-inset-left));
+            --safe-right: max(12px, env(safe-area-inset-right));
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding-top: var(--safe-top);
+            padding-left: var(--safe-left);
+            padding-right: var(--safe-right);
+            padding-bottom: var(--safe-bottom);
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            margin: 4px 0 0 0;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 16px 0 12px 0;
+            font-weight: 600;
+        }
+
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 16px;
+        }
+
+        @media (min-width: 900px) {
+            .main-layout {
+                flex-direction: row;
+                gap: 24px;
+                padding: 24px;
+            }
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            flex: 1;
+        }
+
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text-primary);
+            -webkit-user-select: text;
+            user-select: text;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        input[type="text"], select {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text-primary);
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: var(--bg-secondary);
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(32, 140, 141, 0.1);
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23208c8d' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 32px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(32, 140, 141, 0.1);
+        }
+
+        button {
+            padding: 14px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 200ms ease;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:active {
+            background: var(--primary-hover);
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(32, 140, 141, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:active {
+            background: rgba(32, 140, 141, 0.15);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .recording-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #ffe6e6;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--danger);
+        }
+
+        .recording-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--danger);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 500px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .time-block {
+            padding: 12px;
+            background: linear-gradient(135deg, #f0f9f9 0%, #ffffff 100%);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .time-block.break {
+            border-left-color: #e8d5c4;
+            background: linear-gradient(135deg, #fdf8f5 0%, #ffffff 100%);
+        }
+
+        .block-time {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .block-task {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .block-duration {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .setting-item label {
+            font-size: 11px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box {
+            background: var(--bg-primary);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .voice-controls button {
+            flex: 1;
+        }
+
+        .transcription-display {
+            background: var(--bg-primary);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .task-input-container {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .task-input-field {
+            flex: 1;
+            padding: 12px !important;
+            min-height: 44px !important;
+            resize: none;
+            border: 1px solid var(--border) !important;
+            font-size: 14px !important;
+            -webkit-user-select: text !important;
+            user-select: text !important;
+        }
+
+        .btn-add-task {
+            padding: 12px 14px !important;
+            min-height: 44px !important;
+            width: 44px;
+            flex-shrink: 0;
+        }
+
+        .task-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-height: 60px;
+            background: var(--bg-primary);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 200ms ease;
+            user-select: none;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .task-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+            background: rgba(32, 140, 141, 0.12);
+        }
+
+        .task-drag-handle {
+            flex-shrink: 0;
+            color: var(--text-secondary);
+            font-size: 18px;
+            opacity: 0.6;
+            user-select: none;
+        }
+
+        .task-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-item-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+            word-break: break-word;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .task-item-meta {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .btn-task-delete {
+            background: rgba(212, 28, 77, 0.1) !important;
+            color: var(--danger) !important;
+            border: none !important;
+            padding: 6px 8px !important;
+            min-height: auto !important;
+            font-size: 13px;
+            border-radius: 6px;
+            width: auto !important;
+            height: auto !important;
+            flex-shrink: 0;
+        }
+
+        .btn-task-delete:active {
+            background: rgba(212, 28, 77, 0.2) !important;
+        }
+
+        .empty-task-list {
+            text-align: center;
+            padding: 20px 16px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .empty-task-list-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+
+        .task-count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #1a1a1a;
+                --bg-secondary: #2d2d2d;
+                --text-primary: #f5f5f5;
+                --text-secondary: #b0b0b0;
+                --border: rgba(255, 255, 255, 0.1);
+            }
+
+            .time-block {
+                background: linear-gradient(135deg, #1f3a3a 0%, #2d2d2d 100%);
+            }
+
+            .time-block.break {
+                background: linear-gradient(135deg, #2a241f 0%, #2d2d2d 100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>⏰ ADHD Task Scheduler</h1>
+            <p class="subtitle">Science-backed task scheduling</p>
+        </header>
+
+        <div style="flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+            <div class="main-layout">
+                <!-- Input Panel -->
+                <div class="card">
+                    <h2>📝 Your Tasks</h2>
+                    
+                    <div class="input-section">
+                        <!-- Settings -->
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label>Focus Session</label>
+                                <select id="focusLength">
+                                    <option value="15">15 min (intense)</option>
+                                    <option value="25" selected="">25 min (standard)</option>
+                                    <option value="45">45 min (deep)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Start Time</label>
+                                <input type="time" id="startTime" value="09:00">
+                            </div>
+                        </div>
+
+                        <!-- Task Input -->
+                        <div class="input-group">
+                            <label>Add Tasks<span class="task-count-badge" id="taskCountBadge" style="display: inline-flex;">4</span></label>
+                            <div class="task-input-container">
+                                <input type="text" id="taskInputField" class="task-input-field" placeholder="Enter a task..." autocomplete="off">
+                                <button class="btn-primary btn-add-task" onclick="addTask()" title="Add task">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Task List -->
+                        <div id="taskListContainer" class="task-list-container">
+                
+            
+                
+            
+                <div class="task-item" draggable="true" data-id="1768681922369" ondragstart="startDrag(event)" ondragover="dragOver(event)" ondrop="dropTask(event)" ondragend="endDrag(event)">
+                    <div class="task-drag-handle">⋮⋮</div>
+                    <div class="task-item-content">
+                        <div class="task-item-text">test66</div>
+                        <div class="task-item-meta">45 min</div>
+                    </div>
+                    <button class="btn-task-delete" onclick="deleteTask(&#39;1768681922369&#39;)">✕</button>
+                </div><div class="task-item" draggable="true" data-id="1768681900925" ondragstart="startDrag(event)" ondragover="dragOver(event)" ondrop="dropTask(event)" ondragend="endDrag(event)">
+                    <div class="task-drag-handle">⋮⋮</div>
+                    <div class="task-item-content">
+                        <div class="task-item-text">test</div>
+                        <div class="task-item-meta">45 min</div>
+                    </div>
+                    <button class="btn-task-delete" onclick="deleteTask(&#39;1768681900925&#39;)">✕</button>
+                </div><div class="task-item" draggable="true" data-id="1768681915836" ondragstart="startDrag(event)" ondragover="dragOver(event)" ondrop="dropTask(event)" ondragend="endDrag(event)">
+                    <div class="task-drag-handle">⋮⋮</div>
+                    <div class="task-item-content">
+                        <div class="task-item-text">test3</div>
+                        <div class="task-item-meta">45 min</div>
+                    </div>
+                    <button class="btn-task-delete" onclick="deleteTask(&#39;1768681915836&#39;)">✕</button>
+                </div><div class="task-item" draggable="true" data-id="1768681919179" ondragstart="startDrag(event)" ondragover="dragOver(event)" ondrop="dropTask(event)" ondragend="endDrag(event)">
+                    <div class="task-drag-handle">⋮⋮</div>
+                    <div class="task-item-content">
+                        <div class="task-item-text">test6</div>
+                        <div class="task-item-meta">45 min</div>
+                    </div>
+                    <button class="btn-task-delete" onclick="deleteTask(&#39;1768681919179&#39;)">✕</button>
+                </div>
+            
+                
+            </div>
+
+                        <!-- Voice Input -->
+                        <div class="input-group">
+                            <label>Or Dictate Tasks</label>
+                            <div class="voice-controls">
+                                <button class="btn-primary" id="recordBtn" onclick="startRecording()">
+                                    🎤 Start Dictating
+                                </button>
+                                <button class="btn-secondary" id="stopBtn" onclick="stopRecording()" disabled="">
+                                    ⏹ Stop
+                                </button>
+                            </div>
+                            <div id="recordingStatus" style="display: none;" class="recording-indicator">
+                                <div class="recording-dot"></div>
+                                <span>Listening...</span>
+                            </div>
+                            <div id="transcription" class="transcription-display" style="display: none;"></div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button class="btn-primary" onclick="generateSchedule()" style="width: 100%;">
+                            ✨ Generate My Schedule
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Schedule Panel -->
+                <div class="card">
+                    <h2>⏰ Your Schedule</h2>
+                    
+                    <div class="stats" id="stats" style="display: grid;">
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalTasks">4</div>
+                            <div class="stat-label">Tasks</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalTime">3h 0m</div>
+                            <div class="stat-label">Total Time</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="focusSessions">8</div>
+                            <div class="stat-label">Focus Blocks</div>
+                        </div>
+                    </div>
+
+                    <div class="timeline" id="timeline">
+                <div class="time-block ">
+                    <div class="block-time">09:00 — 09:25</div>
+                    <div class="block-task">⚡ test66</div>
+                    <div class="block-duration">25 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">09:25 — 09:30</div>
+                    <div class="block-task">☕ Break - stretch, hydrate, reset</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">09:30 — 09:50</div>
+                    <div class="block-task">⚡ test66</div>
+                    <div class="block-duration">20 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">09:50 — 09:55</div>
+                    <div class="block-task">☕ Transition - reset focus</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">09:55 — 10:20</div>
+                    <div class="block-task">⚡ test</div>
+                    <div class="block-duration">25 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">10:20 — 10:25</div>
+                    <div class="block-task">☕ Break - stretch, hydrate, reset</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">10:25 — 10:45</div>
+                    <div class="block-task">⚡ test</div>
+                    <div class="block-duration">20 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">10:45 — 10:50</div>
+                    <div class="block-task">☕ Transition - reset focus</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">10:50 — 11:15</div>
+                    <div class="block-task">⚡ test3</div>
+                    <div class="block-duration">25 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">11:15 — 11:20</div>
+                    <div class="block-task">☕ Break - stretch, hydrate, reset</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">11:20 — 11:40</div>
+                    <div class="block-task">⚡ test3</div>
+                    <div class="block-duration">20 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">11:40 — 11:45</div>
+                    <div class="block-task">☕ Transition - reset focus</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">11:45 — 12:10</div>
+                    <div class="block-task">⚡ test6</div>
+                    <div class="block-duration">25 minutes</div>
+                </div>
+            
+                <div class="time-block break">
+                    <div class="block-time">12:10 — 12:15</div>
+                    <div class="block-task">☕ Break - stretch, hydrate, reset</div>
+                    <div class="block-duration">5 minutes</div>
+                </div>
+            
+                <div class="time-block ">
+                    <div class="block-time">12:15 — 12:35</div>
+                    <div class="block-task">⚡ test6</div>
+                    <div class="block-duration">20 minutes</div>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTasks = [];
+        let draggedElement = null;
+
+        function triggerHaptic(type = 'light') {
+            if (navigator.vibrate) {
+                const patterns = { light: 10, medium: 20, heavy: 30 };
+                navigator.vibrate(patterns[type] || 10);
+            }
+        }
+
+        function estimateTaskDuration(taskName) {
+            const lower = taskName.toLowerCase();
+            if (/report|analysis|design|research|proposal|presentation/.test(lower)) return 75;
+            if (/meeting|call|discussion|review/.test(lower)) return 30;
+            if (/code|implement|development|testing/.test(lower)) return 60;
+            if (/email|message|response|communication/.test(lower)) return 20;
+            if (/planning|strategy|brainstorm/.test(lower)) return 45;
+            if (/admin|paperwork|data entry/.test(lower)) return 25;
+            return 45;
+        }
+
+        function addTask() {
+            const input = document.getElementById('taskInputField');
+            const taskName = input.value.trim();
+            if (!taskName) {
+                triggerHaptic('light');
+                return;
+            }
+            triggerHaptic('medium');
+            const task = {
+                id: Date.now().toString(),
+                name: taskName,
+                estimatedMinutes: estimateTaskDuration(taskName)
+            };
+            currentTasks.push(task);
+            input.value = '';
+            renderTaskList();
+            input.focus();
+        }
+
+        function deleteTask(id) {
+            triggerHaptic('light');
+            currentTasks = currentTasks.filter(t => t.id !== id);
+            renderTaskList();
+        }
+
+        function renderTaskList() {
+            const container = document.getElementById('taskListContainer');
+            const badge = document.getElementById('taskCountBadge');
+            if (currentTasks.length === 0) {
+                container.innerHTML = '<div class="empty-task-list"><div class="empty-task-list-icon">✓</div><p>Add tasks to get started</p></div>';
+                badge.style.display = 'none';
+                return;
+            }
+            badge.textContent = currentTasks.length;
+            badge.style.display = 'inline-flex';
+            container.innerHTML = currentTasks.map(task => `
+                <div class="task-item" draggable="true" data-id="${task.id}" ondragstart="startDrag(event)" ondragover="dragOver(event)" ondrop="dropTask(event)" ondragend="endDrag(event)">
+                    <div class="task-drag-handle">⋮⋮</div>
+                    <div class="task-item-content">
+                        <div class="task-item-text">${escapeHtml(task.name)}</div>
+                        <div class="task-item-meta">${task.estimatedMinutes} min</div>
+                    </div>
+                    <button class="btn-task-delete" onclick="deleteTask('${task.id}')">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function startDrag(event) {
+            draggedElement = event.target.closest('.task-item');
+            draggedElement.classList.add('dragging');
+        }
+
+        function dragOver(event) {
+            event.preventDefault();
+            const afterElement = getDragAfterElement(document.getElementById('taskListContainer'), event.clientY);
+            if (afterElement == null) {
+                document.getElementById('taskListContainer').appendChild(draggedElement);
+            } else {
+                document.getElementById('taskListContainer').insertBefore(draggedElement, afterElement);
+            }
+        }
+
+        function dropTask(event) {
+            event.preventDefault();
+            const items = Array.from(document.querySelectorAll('.task-item'));
+            currentTasks = items.map(item => currentTasks.find(t => t.id === item.dataset.id)).filter(t => t);
+        }
+
+        function endDrag(event) {
+            draggedElement.classList.remove('dragging');
+            draggedElement = null;
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.task-item:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+        }
+
+        function startRecording() {
+            if (!recognition) {
+                alert("Voice input not supported in your browser. Please use Chrome, Edge, or Safari.");
+                return;
+            }
+            triggerHaptic('light');
+            recognition.start();
+            document.getElementById('recordBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+            document.getElementById('recordingStatus').style.display = 'flex';
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript + ' ';
+                }
+                const tasks = transcript.split(',').map(t => t.trim()).filter(t => t.length > 0);
+                tasks.forEach(taskName => {
+                    currentTasks.push({
+                        id: Date.now().toString() + Math.random(),
+                        name: taskName,
+                        estimatedMinutes: estimateTaskDuration(taskName)
+                    });
+                });
+                renderTaskList();
+                document.getElementById('transcription').textContent = transcript;
+                document.getElementById('transcription').style.display = 'block';
+            };
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                document.getElementById('recordingStatus').style.display = 'none';
+                document.getElementById('recordBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = true;
+            };
+            recognition.onend = () => {
+                document.getElementById('recordBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = true;
+                document.getElementById('recordingStatus').style.display = 'none';
+            };
+        }
+
+        function stopRecording() {
+            if (recognition) {
+                triggerHaptic('light');
+                recognition.stop();
+            }
+        }
+
+        function generateSchedule() {
+            if (currentTasks.length === 0) {
+                alert('Please add at least one task');
+                return;
+            }
+            triggerHaptic('medium');
+            const focusLength = parseInt(document.getElementById('focusLength').value);
+            const breakLength = 5;
+            const startTime = document.getElementById('startTime').value;
+            const timeline = generateTimeBlocks(currentTasks, focusLength, breakLength, startTime);
+            renderTimeline(timeline);
+            const totalMinutes = currentTasks.reduce((sum, t) => sum + t.estimatedMinutes, 0);
+            const focusSessions = Math.ceil(totalMinutes / focusLength);
+            document.getElementById('stats').style.display = 'grid';
+            document.getElementById('totalTasks').textContent = currentTasks.length;
+            document.getElementById('totalTime').textContent = `${Math.round(totalMinutes / 60)}h ${totalMinutes % 60}m`;
+            document.getElementById('focusSessions').textContent = focusSessions;
+            triggerHaptic('light');
+        }
+
+        function generateTimeBlocks(tasks, focusLength, breakLength, startTime) {
+            const blocks = [];
+            let currentMinutes = timeToMinutes(startTime);
+            let taskIndex = 0;
+            while (taskIndex < tasks.length) {
+                const task = tasks[taskIndex];
+                const timeNeeded = task.estimatedMinutes;
+                let remainingTime = timeNeeded;
+                let blockCount = 0;
+                while (remainingTime > 0 && taskIndex < tasks.length) {
+                    const blockDuration = Math.min(focusLength, remainingTime);
+                    blocks.push({
+                        startTime: minutesToTime(currentMinutes),
+                        endTime: minutesToTime(currentMinutes + blockDuration),
+                        task: task.name,
+                        duration: blockDuration,
+                        isBreak: false
+                    });
+                    currentMinutes += blockDuration;
+                    remainingTime -= blockDuration;
+                    blockCount++;
+                    if (remainingTime > 0) {
+                        blocks.push({
+                            startTime: minutesToTime(currentMinutes),
+                            endTime: minutesToTime(currentMinutes + breakLength),
+                            task: 'Break - stretch, hydrate, reset',
+                            duration: breakLength,
+                            isBreak: true
+                        });
+                        currentMinutes += breakLength;
+                    }
+                }
+                if (taskIndex < tasks.length - 1) {
+                    blocks.push({
+                        startTime: minutesToTime(currentMinutes),
+                        endTime: minutesToTime(currentMinutes + breakLength),
+                        task: 'Transition - reset focus',
+                        duration: breakLength,
+                        isBreak: true
+                    });
+                    currentMinutes += breakLength;
+                }
+                taskIndex++;
+            }
+            return blocks;
+        }
+
+        function renderTimeline(blocks) {
+            const timelineEl = document.getElementById('timeline');
+            timelineEl.innerHTML = blocks.map(block => `
+                <div class="time-block ${block.isBreak ? 'break' : ''}">
+                    <div class="block-time">${block.startTime} — ${block.endTime}</div>
+                    <div class="block-task">${block.isBreak ? '☕ ' : '⚡ '}${escapeHtml(block.task)}</div>
+                    <div class="block-duration">${block.duration} minutes</div>
+                </div>
+            `).join('');
+        }
+
+        function timeToMinutes(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function minutesToTime(minutes) {
+            const h = Math.floor(minutes / 60);
+            const m = minutes % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        document.getElementById('taskInputField').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addTask();
+            }
+        });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+
+
+</body></html>
